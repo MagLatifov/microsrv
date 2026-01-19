@@ -8,16 +8,14 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.keycloak.admin.client.CreatedResponseUtil;
 import org.keycloak.admin.client.Keycloak;
-import org.keycloak.representations.idm.CredentialRepresentation;
-import org.keycloak.representations.idm.GroupRepresentation;
-import org.keycloak.representations.idm.RoleRepresentation;
-import org.keycloak.representations.idm.UserRepresentation;
+import org.keycloak.representations.idm.*;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import javax.ws.rs.WebApplicationException;
 import javax.ws.rs.core.Response;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -32,7 +30,8 @@ public class UserServiceImpl implements UserService {
     private String realm;
 
     public void createUser(UserRequest userRequest) {
-        CredentialRepresentation password = preparePasswordRepresentation(userRequest.getPassword());
+
+       CredentialRepresentation password = preparePasswordRepresentation(userRequest.getPassword());
         UserRepresentation user = prepareUserRepresentation(userRequest, password);
         try {
             Response response = keycloakClient.realm(realm).users().create(user);
@@ -46,6 +45,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponse getUserById(UUID id) {
+
         UserRepresentation userRepresentation;
         List<RoleRepresentation> userRoles;
         List<GroupRepresentation> userGroups;
@@ -58,6 +58,7 @@ public class UserServiceImpl implements UserService {
             log.error("Exception on \"getUserById\": ", ex);
             throw new BackendResourcesException(ex.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
         }
+        System.out.println("DEBUG: userRepresentation username = " + userRepresentation.getUsername());
         return userMapper.userRepresentationToUserResponse(userRepresentation, userRoles, userGroups);
     }
 
