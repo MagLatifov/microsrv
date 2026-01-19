@@ -15,6 +15,11 @@ import java.util.List;
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING, imports = Collections.class)
 public interface UserMapper {
 
+    @Mapping(target = "username", source = "userRepresentation.username")
+    @Mapping(target = "firstName", source = "userRepresentation.firstName")
+    @Mapping(target = "lastName", source = "userRepresentation.lastName")
+    @Mapping(target = "email", source = "userRepresentation.email")
+
     @Mapping(target = "roles", source = "roleList", qualifiedByName = "mapRoleRepresentationToString")
     @Mapping(target = "groups", source = "groupList", qualifiedByName = "mapGroupRepresentationToString")
     UserResponse userRepresentationToUserResponse(UserRepresentation userRepresentation,

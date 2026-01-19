@@ -1,0 +1,18 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: mock://localhost:8080/auth/realms/test-realm
+
+keycloak:
+  realm: test-realm
+  auth-server-url: http://localhost:8080/auth
+  resource: backend-resources-test
+  credentials:
+    secret: test-secret
+
+logging:
+  level:
+    com.itm.space: DEBUG
+    org.springframework.security: DEBUG
